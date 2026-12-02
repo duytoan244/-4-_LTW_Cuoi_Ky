@@ -1,18 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-<<<<<<< HEAD
-=======
 import { useDispatch } from 'react-redux';
 import { initDraftRows } from '../redux/slices/invoiceSlice';
 import UtilityBulkTable from '../components/invoices/UtilityBulkTable';
->>>>>>> 17e26d3 (push code)
 
 const API = 'https://test-ltw-cuoiky.onrender.com/api';
 const authHeader = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
 
-<<<<<<< HEAD
-// 2. QUẢN LÝ PHÒNG & HỢP ĐỒNG (Phần 2: Hoàn thiện API)
-=======
 // 1. DASHBOARD CHỦ TRỌ (Hiển thị kết quả Aggregation Pipeline)
 export const DashboardPage = () => {
   const [stats, setStats] = useState({ monthlyRevenue: [], unpaidRooms: [], roomStatusSummary: [] });
@@ -76,7 +70,6 @@ export const DashboardPage = () => {
 };
 
 // 2. QUẢN LÝ PHÒNG & HỢP ĐỒNG
->>>>>>> 17e26d3 (push code)
 export const ManageRoomsPage = () => {
   const [rooms, setRooms] = useState([]);
   const [contracts, setContracts] = useState([]);
@@ -85,10 +78,7 @@ export const ManageRoomsPage = () => {
   const [tenantForm, setTenantForm] = useState({ fullName: '', email: '', phone: '', password: '123456' });
   const [msg, setMsg] = useState('');
 
-<<<<<<< HEAD
-=======
 
->>>>>>> 17e26d3 (push code)
   const loadData = async () => {
     const [rRes, cRes, tRes] = await Promise.all([
       axios.get(`${API}/rooms`),
@@ -102,21 +92,6 @@ export const ManageRoomsPage = () => {
 
   useEffect(() => { loadData(); }, []);
 
-<<<<<<< HEAD
-  const handleCreateTenant = async (e) => {
-    e.preventDefault();
-    try {
-      await axios.post(`${API}/auth/register`, tenantForm);
-      setMsg(`Đã thêm người thuê mới: ${tenantForm.fullName} (Mật khẩu: ${tenantForm.password})`);
-      setTenantForm({ fullName: '', email: '', phone: '', password: '123456' });
-      loadData(); 
-    } catch (err) {
-      alert(err.response?.data?.message || 'Lỗi thêm người thuê mới');
-    }
-  };
-
-=======
->>>>>>> 17e26d3 (push code)
   const handleCreateContract = async (e) => {
     e.preventDefault();
     try {
@@ -136,11 +111,8 @@ export const ManageRoomsPage = () => {
   return (
     <div className="space-y-6 text-slate-800">
       {msg && <div className="bg-blue-50 border border-blue-200 text-blue-800 p-2.5 rounded text-sm">{msg}</div>}
-<<<<<<< HEAD
-=======
 
       
->>>>>>> 17e26d3 (push code)
       <div className="bg-white border border-slate-200 p-4 rounded">
         <h2 className="font-bold mb-3">Tạo Hợp đồng mới (Chỉ áp dụng cho phòng Trống)</h2>
         <form onSubmit={handleCreateContract} className="grid grid-cols-1 md:grid-cols-5 gap-3 text-sm items-end">
@@ -171,34 +143,6 @@ export const ManageRoomsPage = () => {
       </div>
 
       <div className="bg-white border border-slate-200 p-4 rounded">
-<<<<<<< HEAD
-        <h2 className="font-bold mb-3">Thêm hồ sơ Người thuê mới (Tạo tài khoản đăng nhập)</h2>
-        <form onSubmit={handleCreateTenant} className="grid grid-cols-1 md:grid-cols-5 gap-3 text-sm items-end">
-          <div>
-            <label className="block text-xs mb-1">Họ và tên *</label>
-            <input required placeholder="VD: Nguyễn Minh Tâm" value={tenantForm.fullName} onChange={(e) => setTenantForm({ ...tenantForm, fullName: e.target.value })} className="w-full border p-1.5 rounded" />
-          </div>
-          <div>
-            <label className="block text-xs mb-1">Email đăng nhập *</label>
-            <input type="email" required placeholder="tam.nguyen@gmail.com" value={tenantForm.email} onChange={(e) => setTenantForm({ ...tenantForm, email: e.target.value })} className="w-full border p-1.5 rounded" />
-          </div>
-          <div>
-            <label className="block text-xs mb-1">Số điện thoại *</label>
-            <input required placeholder="0912xxxxxx" value={tenantForm.phone} onChange={(e) => setTenantForm({ ...tenantForm, phone: e.target.value })} className="w-full border p-1.5 rounded" />
-          </div>
-          <div>
-            <label className="block text-xs mb-1">Mật khẩu cấp *</label>
-            <input required value={tenantForm.password} onChange={(e) => setTenantForm({ ...tenantForm, password: e.target.value })} className="w-full border p-1.5 rounded" />
-          </div>
-          <button type="submit" className="bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 px-3 rounded font-medium">
-            + Thêm người thuê
-          </button>
-        </form>
-      </div>  
-
-      <div className="bg-white border border-slate-200 p-4 rounded">
-=======
->>>>>>> 17e26d3 (push code)
         <h2 className="font-bold mb-3">Danh sách Hợp đồng</h2>
         <table className="w-full text-sm border-collapse">
           <thead>
@@ -227,12 +171,6 @@ export const ManageRoomsPage = () => {
   );
 };
 
-<<<<<<< HEAD
-export const DashboardPage = () => <div>Đang cập nhật Dashboard...</div>;
-export const BulkUtilityPage = () => <div>Đang cập nhật Điện nước...</div>;
-export const ManageRepairsPage = () => <div>Đang cập nhật Sửa chữa...</div>;
-export const TenantPortalPage = () => <div>Đang cập nhật Cổng người thuê...</div>;
-=======
 // 3. TRANG NHẬP ĐIỆN NƯỚC HÀNG LOẠT & THU TIỀN HÓA ĐƠN
 export const BulkUtilityPage = () => {
   const dispatch = useDispatch();
@@ -415,4 +353,3 @@ export const TenantPortalPage = () => {
     </div>
   );
 };
->>>>>>> 17e26d3 (push code)
