@@ -20,7 +20,7 @@ export const submitBulkInvoices = createAsyncThunk(
 const invoiceSlice = createSlice({
   name: 'invoices',
   initialState: {
-    draftRows: [],      ''
+    draftRows: [],      
     rowErrors: {},      
     loading: false,
     successMessage: null
