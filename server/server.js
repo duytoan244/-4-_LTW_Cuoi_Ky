@@ -13,7 +13,6 @@ import invoiceRoutes from './src/routes/invoice.routes.js';
 import repairRoutes from './src/routes/repair.routes.js';
 
 
-import Hostel from './src/models/Hostel.model.js';
 import { getTenants } from './src/controllers/user.controller.js';
 
 dotenv.config();
@@ -31,16 +30,11 @@ app.use('/api/invoices', invoiceRoutes);
 app.use('/api/repairs', repairRoutes);
 
 
-app.get('/api/users/tenants', verifyToken, requireRole('landlord'), async (req, res, next) => {
-  try {
-    const tenants = await User.find({ role: 'tenant' }).select('-password');
-    res.status(200).json({ data: tenants });
-  } catch (err) { next(err); }
-});
+
 
 app.get('/api/users/tenants', verifyToken, requireRole('landlord'), getTenants);
 
-// Middleware xử lý lỗi tập trung
+
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;

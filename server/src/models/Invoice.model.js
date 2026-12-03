@@ -1,4 +1,3 @@
-// server/src/models/Invoice.model.js
 import mongoose from 'mongoose';
 
 const invoiceSchema = new mongoose.Schema({
@@ -23,4 +22,4 @@ const invoiceSchema = new mongoose.Schema({
 
 invoiceSchema.index({ roomId: 1, month: 1, year: 1 }, { unique: true });
 
-export default mongoose.model('Invoice', invoiceSchema);
+export default mongoose.models.Invoice || mongoose.model('Invoice', invoiceSchema)
