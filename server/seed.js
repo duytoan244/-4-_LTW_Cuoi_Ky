@@ -93,7 +93,7 @@ const seedDatabase = async () => {
         area: 25,
         price: 3500000,
         status: 'Trống',
-        amenities: ['Điều hòa', 'Nóng lạnh', 'Ban công thoáng', 'Tủ lạnh', 'Máy giặt chung'],
+        amenities: ['Điều hòa', 'Nóng lạnh', 'Ban công thoáng', 'Tủ lạnh'],
         lastElectricIndex: 610,
         lastWaterIndex: 19
       },

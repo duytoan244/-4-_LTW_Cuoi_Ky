@@ -96,25 +96,39 @@ const HomePage = () => {
       </div>
 
       {selectedRoom && (
-        <form onSubmit={handleContactSubmit} className="mt-6 bg-white border border-blue-300 p-4 rounded max-w-md text-slate-800">
-          <h3 className="font-bold mb-2">Đăng ký xem phòng {selectedRoom.roomNumber}</h3>
-          <div className="mb-2">
-            <label htmlFor="gName" className="block text-xs font-medium">Họ và tên *</label>
-            <input id="gName" required value={guestName} onChange={(e) => setGuestName(e.target.value)} className="w-full border px-2 py-1 rounded text-sm" />
-          </div>
-          <div className="mb-2">
-            <label htmlFor="gPhone" className="block text-xs font-medium">Số điện thoại *</label>
-            <input id="gPhone" required value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} className="w-full border px-2 py-1 rounded text-sm" />
-          </div>
-          <div className="mb-3">
-            <label htmlFor="gNote" className="block text-xs font-medium">Ghi chú</label>
-            <input id="gNote" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ngày giờ muốn xem phòng..." className="w-full border px-2 py-1 rounded text-sm" />
-          </div>
-          <div className="flex gap-2">
-            <button type="submit" className="bg-blue-700 text-white px-4 py-1.5 rounded text-sm">Gửi liên hệ</button>
-            <button type="button" onClick={() => setSelectedRoom(null)} className="bg-slate-200 px-3 py-1.5 rounded text-sm">Đóng</button>
-          </div>
-        </form>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <form
+            onSubmit={handleContactSubmit}
+            className="bg-white border border-blue-300 p-5 rounded-lg shadow-xl w-full max-w-md text-slate-800"
+          >
+            <div className="flex justify-between items-center mb-3">
+              <h3 className="font-bold text-base">Đăng ký xem phòng {selectedRoom.roomNumber}</h3>
+              <button
+                type="button"
+                onClick={() => setSelectedRoom(null)}
+                className="text-slate-400 hover:text-slate-600 font-bold text-lg leading-none"
+              >
+                ×
+              </button>
+            </div>
+            <div className="mb-2">
+              <label htmlFor="gName" className="block text-xs font-medium mb-1">Họ và tên *</label>
+              <input id="gName" required value={guestName} onChange={(e) => setGuestName(e.target.value)} className="w-full border border-slate-300 px-2.5 py-1.5 rounded text-sm" />
+            </div>
+            <div className="mb-2">
+              <label htmlFor="gPhone" className="block text-xs font-medium mb-1">Số điện thoại *</label>
+              <input id="gPhone" required value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} className="w-full border border-slate-300 px-2.5 py-1.5 rounded text-sm" />
+            </div>
+            <div className="mb-4">
+              <label htmlFor="gNote" className="block text-xs font-medium mb-1">Ghi chú</label>
+              <input id="gNote" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Ngày giờ muốn xem phòng..." className="w-full border border-slate-300 px-2.5 py-1.5 rounded text-sm" />
+            </div>
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setSelectedRoom(null)} className="bg-slate-200 hover:bg-slate-300 px-3 py-1.5 rounded text-sm">Đóng</button>
+              <button type="submit" className="bg-blue-700 hover:bg-blue-800 text-white px-4 py-1.5 rounded text-sm font-medium">Gửi liên hệ</button>
+            </div>
+          </form>
+        </div>
       )}
     </div>
   );
