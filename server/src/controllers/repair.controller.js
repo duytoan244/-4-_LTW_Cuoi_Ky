@@ -1,6 +1,6 @@
 import RepairRequest from '../models/RepairRequest.model.js';
 
-// POST /api/repairs/contact - Khách (không cần đăng nhập) để lại thông tin liên hệ thuê phòng
+
 export const createGuestContact = async (req, res, next) => {
   try {
     const { roomId, guestName, guestPhone, description } = req.body;
@@ -21,7 +21,7 @@ export const createGuestContact = async (req, res, next) => {
   }
 };
 
-// POST /api/repairs - Người thuê gửi yêu cầu sửa chữa kèm ảnh
+
 export const createRepairRequest = async (req, res, next) => {
   try {
     const { roomId, title, description, imageUrl } = req.body;
@@ -42,7 +42,7 @@ export const createRepairRequest = async (req, res, next) => {
   }
 };
 
-// GET /api/repairs - Chủ trọ xem tất cả, Người thuê chỉ xem của mình
+
 export const getRepairs = async (req, res, next) => {
   try {
     const filter = req.user.role === 'tenant' ? { tenantId: req.user.id } : {};
@@ -56,7 +56,7 @@ export const getRepairs = async (req, res, next) => {
   }
 };
 
-// PATCH /api/repairs/:id/status - Chủ trọ đổi trạng thái (Mới -> Đang xử lý -> Xong)
+
 export const updateRepairStatus = async (req, res, next) => {
   try {
     const { status } = req.body;

@@ -47,6 +47,28 @@ export const createBulkInvoices = async (req, res, next) => {
       return res.status(400).json({ message: 'Dữ liệu chỉ số chưa hợp lệ.', errors });
     }
 
+    const createdInvoices = [];
+    const rowErrors = [];
+
+    for (const item of items) {
+    const existed = await Invoice.findOne({
+      roomId: item.roomId,
+      month,
+      year,
+    });
+
+    if (existed) {
+      rowErrors.push({
+        roomId: item.roomId,
+        message: `Phòng đã có hóa đơn tháng ${month}/${year}`,
+    });
+    continue; 
+    }
+
+    const newInvoice = await Invoice.create({ ...item, month, year });
+    createdInvoices.push(newInvoice);
+  }
+
     const created = await Invoice.insertMany(docsToInsert);
 
    
@@ -70,8 +92,24 @@ export const getInvoiceById = async (req, res, next) => {
   try {
     const invoice = await Invoice.findById(req.params.id)
       .populate('roomId', 'roomNumber')
-      .populate('tenantId', 'fullName phone');
+      .populate('tenantId', 'fullName phone')
+      .populate('contractId');
     if (!invoice) return res.status(404).json({ message: 'Không tìm thấy hóa đơn.' });
+    
+    if (req.user.role === 'tenant') {
+      const invoiceTenantId = invoice.tenantId?._id
+        ? invoice.tenantId._id.toString()
+        : invoice.tenantId?.toString();
+
+      const currentUserId = (req.user.id || req.user._id).toString();
+
+      if (invoiceTenantId !== currentUserId) {
+        return res.status(403).json({
+          message: 'Bạn không có quyền xem hóa đơn này',
+        });
+      }
+    }
+
     return res.status(200).json({ data: invoice });
   } catch (error) {
     next(error);

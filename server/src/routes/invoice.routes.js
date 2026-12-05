@@ -5,7 +5,7 @@ import Invoice from '../models/Invoice.model.js';
 
 const router = express.Router();
 
-// Đặt /stats/dashboard lên trước /:id để Express không hiểu nhầm "stats" là param :id
+
 router.get('/stats/dashboard', verifyToken, requireRole('landlord'), getDashboardStats);
 
 router.get('/', verifyToken, async (req, res, next) => {

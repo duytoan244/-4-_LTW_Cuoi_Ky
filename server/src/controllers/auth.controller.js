@@ -49,7 +49,7 @@ export const login = async (req, res, next) => {
       return res.status(401).json({ message: 'Email hoặc mật khẩu không đúng.' });
     }
 
-    // Payload không chứa mật khẩu hay thông tin nhạy cảm
+  
     const token = jwt.sign(
       { id: user._id, role: user.role },
       process.env.JWT_SECRET,

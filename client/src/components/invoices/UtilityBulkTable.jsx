@@ -11,7 +11,7 @@ const UtilityBulkTable = () => {
   const [month, setMonth] = useState(new Date().getMonth() + 1);
   const [year, setYear] = useState(new Date().getFullYear());
 
-  // Dùng useMemo tính tổng tiền dự kiến của toàn bộ dãy trọ trong tháng
+
   const estimatedTotalAllRooms = useMemo(() => {
     return draftRows.reduce((sum, row) => {
       const eUsed = Math.max(0, row.newElectric - row.oldElectric);
@@ -33,6 +33,16 @@ const UtilityBulkTable = () => {
       return;
     }
 
+  const unbilledRooms = rentedRooms.filter(
+    (room) =>
+      !invoices.some(
+        (inv) =>
+          (inv.roomId?._id || inv.roomId) === room._id &&
+          Number(inv.month) === Number(month) &&
+          Number(inv.year) === Number(year)
+    )
+  );
+
     const resultAction = await dispatch(
       submitBulkInvoices({
         month,
@@ -42,7 +52,7 @@ const UtilityBulkTable = () => {
     );
 
     if (submitBulkInvoices.fulfilled.match(resultAction)) {
-      // Dùng useNavigate chuyển sang trang Dashboard sau khi lưu thành công
+   
       navigate('/landlord/dashboard');
     }
   };

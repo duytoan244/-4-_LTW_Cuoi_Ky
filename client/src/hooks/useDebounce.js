@@ -8,7 +8,6 @@ export const useDebounce = (value, delay = 400) => {
       setDebouncedValue(value);
     }, delay);
 
-    // Cleanup timer khi value thay đổi hoặc component unmount
     return () => clearTimeout(timer);
   }, [value, delay]);
 
