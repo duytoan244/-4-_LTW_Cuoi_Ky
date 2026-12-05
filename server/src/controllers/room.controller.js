@@ -1,5 +1,6 @@
 import Room from '../models/Room.model.js';
 import Contract from '../models/Contract.model.js';
+import '../models/Hostel.model.js';
 
 export const getRooms = async (req, res, next) => {
   try {
