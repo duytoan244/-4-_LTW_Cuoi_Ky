@@ -33,16 +33,6 @@ const UtilityBulkTable = () => {
       return;
     }
 
-  const unbilledRooms = rentedRooms.filter(
-    (room) =>
-      !invoices.some(
-        (inv) =>
-          (inv.roomId?._id || inv.roomId) === room._id &&
-          Number(inv.month) === Number(month) &&
-          Number(inv.year) === Number(year)
-    )
-  );
-
     const resultAction = await dispatch(
       submitBulkInvoices({
         month,
@@ -52,8 +42,10 @@ const UtilityBulkTable = () => {
     );
 
     if (submitBulkInvoices.fulfilled.match(resultAction)) {
-   
+      alert(resultAction.payload.message);
       navigate('/landlord/dashboard');
+    } else if (submitBulkInvoices.rejected.match(resultAction)) {
+      alert(resultAction.payload?.message || 'Không thể chốt sổ, vui lòng kiểm tra lại!');
     }
   };
 
@@ -98,7 +90,7 @@ const UtilityBulkTable = () => {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-sm text-left border-collapse">
+        <table className="w-full text-sm text-left border-collapse whitespace-nowrap">
           <thead>
             <tr className="bg-slate-100 text-slate-700 border-b border-slate-300">
               <th className="p-2.5 border">Phòng</th>
@@ -174,6 +166,7 @@ const UtilityBulkTable = () => {
           {loading ? 'Đang xử lý...' : 'Chốt sổ & Phát hành hóa đơn'}
         </button>
       </div>
+
     </form>
   );
 };

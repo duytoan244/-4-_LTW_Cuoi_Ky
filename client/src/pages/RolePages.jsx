@@ -30,7 +30,8 @@ export const DashboardPage = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white border border-slate-200 p-4 rounded">
           <h3 className="font-bold mb-3">Doanh thu đã thu theo tháng</h3>
-          <table className="w-full text-sm border-collapse">
+          <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse whitespace-nowrap">
             <thead>
               <tr className="bg-slate-100"><th className="border p-2">Tháng/Năm</th><th className="border p-2">Số HĐ</th><th className="border p-2 text-right">Tổng thu</th></tr>
             </thead>
@@ -44,11 +45,13 @@ export const DashboardPage = () => {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
 
         <div className="bg-white border border-slate-200 p-4 rounded">
           <h3 className="font-bold mb-3 text-red-600">Danh sách phòng đang nợ tiền</h3>
-          <table className="w-full text-sm border-collapse">
+          <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse whitespace-nowrap">
             <thead>
               <tr className="bg-red-50"><th className="border p-2">Phòng</th><th className="border p-2">Người thuê</th><th className="border p-2">Kỳ</th><th className="border p-2 text-right">Số tiền nợ</th></tr>
             </thead>
@@ -63,6 +66,7 @@ export const DashboardPage = () => {
               ))}
             </tbody>
           </table>
+          </div>    
         </div>
       </div>
     </div>
@@ -180,7 +184,8 @@ export const ManageRoomsPage = () => {
 
       <div className="bg-white border border-slate-200 p-4 rounded">
         <h2 className="font-bold mb-3">Danh sách Hợp đồng</h2>
-        <table className="w-full text-sm border-collapse">
+        <div className="overflow-x-auto">
+        <table className="w-full text-sm border-collapse whitespace-nowrap">
           <thead>
             <tr className="bg-slate-100"><th className="border p-2">Phòng</th><th className="border p-2">Người thuê</th><th className="border p-2">Giá thuê</th><th className="border p-2">Trạng thái</th><th className="border p-2">Thao tác</th></tr>
           </thead>
@@ -202,6 +207,7 @@ export const ManageRoomsPage = () => {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
@@ -235,7 +241,8 @@ export const BulkUtilityPage = () => {
 
       <div className="bg-white border border-slate-200 p-4 rounded">
         <h3 className="font-bold mb-3">Danh sách Hóa đơn đã phát hành</h3>
-        <table className="w-full text-sm border-collapse">
+        <div className="overflow-x-auto">
+        <table className="w-full text-sm border-collapse whitespace-nowrap">
           <thead>
             <tr className="bg-slate-100"><th className="border p-2">Phòng</th><th className="border p-2">Kỳ</th><th className="border p-2">Điện (Cũ-Mới)</th><th className="border p-2">Nước (Cũ-Mới)</th><th className="border p-2">Tổng tiền</th><th className="border p-2">Trạng thái</th></tr>
           </thead>
@@ -260,6 +267,7 @@ export const BulkUtilityPage = () => {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );
@@ -284,7 +292,8 @@ export const ManageRepairsPage = () => {
   return (
     <div className="bg-white border border-slate-200 p-4 rounded text-slate-800">
       <h2 className="font-bold mb-3">Yêu cầu sửa chữa & Khách liên hệ xem phòng</h2>
-      <table className="w-full text-sm border-collapse">
+      <div className="overflow-x-auto">
+      <table className="w-full text-sm border-collapse whitespace-nowrap">
         <thead>
           <tr className="bg-slate-100"><th className="border p-2">Phòng</th><th className="border p-2">Loại</th><th className="border p-2">Tiêu đề & Mô tả</th><th className="border p-2">Trạng thái</th><th className="border p-2">Đổi trạng thái</th></tr>
         </thead>
@@ -306,6 +315,7 @@ export const ManageRepairsPage = () => {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 };
@@ -353,7 +363,8 @@ export const TenantPortalPage = () => {
 
       <div className="bg-white border border-slate-200 p-4 rounded">
         <h2 className="font-bold mb-3">Danh sách Hóa đơn hàng tháng</h2>
-        <table className="w-full text-sm border-collapse">
+        <div className="overflow-x-auto">
+        <table className="w-full text-sm border-collapse whitespace-nowrap">
           <thead>
             <tr className="bg-slate-100"><th className="border p-2">Kỳ</th><th className="border p-2">Tiền phòng</th><th className="border p-2">Điện</th><th className="border p-2">Nước</th><th className="border p-2">Dịch vụ</th><th className="border p-2">Tổng cộng</th><th className="border p-2">Trạng thái</th></tr>
           </thead>
@@ -371,6 +382,7 @@ export const TenantPortalPage = () => {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       <div className="bg-white border border-slate-200 p-4 rounded">
