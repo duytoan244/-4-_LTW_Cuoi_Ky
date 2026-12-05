@@ -22,7 +22,7 @@ const seedDatabase = async () => {
 
     const passwordHash = await bcrypt.hash('123456', 10);
 
-    // 1. Tạo tài khoản Chủ trọ & Người thuê
+   
     const [landlord, tenant1, tenant2] = await User.insertMany([
       {
         fullName: 'Nguyễn Văn Hùng',
@@ -47,7 +47,6 @@ const seedDatabase = async () => {
       }
     ]);
 
-    // 2. Tạo 2 dãy nhà trọ thực tế tại Hà Nội
     const [hostelAoSen, hostelTrieuKhuc] = await Hostel.insertMany([
       {
         name: 'Nhà trọ Xanh - Ngõ 2 Ao Sen',
@@ -61,7 +60,7 @@ const seedDatabase = async () => {
       }
     ]);
 
-    // 3. Tạo danh sách phòng đủ 3 trạng thái: Đang thuê, Trống, Đang sửa
+  
     const rooms = await Room.insertMany([
       {
         hostelId: hostelAoSen._id,
@@ -74,6 +73,7 @@ const seedDatabase = async () => {
         lastElectricIndex: 1420,
         lastWaterIndex: 45
       },
+
       {
         hostelId: hostelAoSen._id,
         roomNumber: 'P.202',
@@ -85,6 +85,7 @@ const seedDatabase = async () => {
         lastElectricIndex: 980,
         lastWaterIndex: 31
       },
+
       {
         hostelId: hostelAoSen._id,
         roomNumber: 'P.301',
@@ -96,6 +97,7 @@ const seedDatabase = async () => {
         lastElectricIndex: 610,
         lastWaterIndex: 19
       },
+
       {
         hostelId: hostelTrieuKhuc._id,
         roomNumber: 'P.102',
@@ -106,10 +108,144 @@ const seedDatabase = async () => {
         amenities: ['Nóng lạnh', 'Gác xép'],
         lastElectricIndex: 500,
         lastWaterIndex: 15
+      },
+
+      {
+        hostelId: hostelAoSen._id,
+        roomNumber: 'P.101',
+        floor: 1,
+        area: 17,
+        price: 2300000,
+        status: 'Trống',
+        amenities: ['Nóng lạnh', 'Giường tủ', 'Kệ bếp', 'Để xe tầng 1'],
+        lastElectricIndex: 420,
+        lastWaterIndex: 18
+      },
+
+      {
+        hostelId: hostelAoSen._id,
+        roomNumber: 'P.103',
+        floor: 1,
+        area: 19,
+        price: 2500000,
+        status: 'Trống',
+        amenities: ['Điều hòa', 'Nóng lạnh', 'Giường tủ', 'Cửa sổ thoáng'],
+        lastElectricIndex: 340,
+        lastWaterIndex: 14
+      },
+
+      {
+        hostelId: hostelAoSen._id,
+        roomNumber: 'P.203',
+        floor: 2,
+        area: 23,
+        price: 3100000,
+        status: 'Trống',
+        amenities: ['Điều hòa', 'Nóng lạnh', 'Ban công', 'Kệ bếp'],
+        lastElectricIndex: 515,
+        lastWaterIndex: 21
+      },
+
+      {
+        hostelId: hostelAoSen._id,
+        roomNumber: 'P.302',
+        floor: 3,
+        area: 27,
+        price: 3800000,
+        status: 'Trống',
+        amenities: ['Điều hòa', 'Nóng lạnh', 'Tủ lạnh', 'Ban công rộng', 'Khóa vân tay'],
+        lastElectricIndex: 310,
+        lastWaterIndex: 12
+      },
+
+      {
+        hostelId: hostelAoSen._id,
+        roomNumber: 'P.401',
+        floor: 4,
+        area: 30,
+        price: 4200000,
+        status: 'Trống',
+        amenities: ['Full nội thất', 'Điều hòa', 'Tủ lạnh', 'Máy giặt riêng', 'Sân phơi'],
+        lastElectricIndex: 190,
+        lastWaterIndex: 8
+      },
+
+      
+      {
+        hostelId: hostelTrieuKhuc._id,
+        roomNumber: 'P.104',
+        floor: 1,
+        area: 16,
+        price: 2200000,
+        status: 'Trống',
+        amenities: ['Nóng lạnh', 'Gác xép', 'Wifi tốc độ cao'],
+        lastElectricIndex: 280,
+        lastWaterIndex: 11
+      },
+
+      {
+        hostelId: hostelTrieuKhuc._id,
+        roomNumber: 'P.204',
+        floor: 2,
+        area: 21,
+        price: 2800000,
+        status: 'Trống',
+        amenities: ['Điều hòa', 'Nóng lạnh', 'Gác xép cao', 'Kệ bếp'],
+        lastElectricIndex: 390,
+        lastWaterIndex: 16
+      },
+
+      {
+        hostelId: hostelTrieuKhuc._id,
+        roomNumber: 'P.205',
+        floor: 2,
+        area: 24,
+        price: 3300000,
+        status: 'Trống',
+        amenities: ['Điều hòa', 'Nóng lạnh', 'Ban công', 'Giường tủ'],
+        lastElectricIndex: 215,
+        lastWaterIndex: 9
+      },
+
+      {
+        hostelId: hostelTrieuKhuc._id,
+        roomNumber: 'P.303',
+        floor: 3,
+        area: 26,
+        price: 3600000,
+        status: 'Đang sửa',
+        amenities: ['Điều hòa', 'Nóng lạnh', 'Tủ lạnh', 'Thang máy'],
+        lastElectricIndex: 440,
+        lastWaterIndex: 17
+      },
+
+      {
+        hostelId: hostelTrieuKhuc._id,
+        roomNumber: 'P.304',
+        floor: 3,
+        area: 29,
+        price: 4000000,
+        status: 'Trống',
+        amenities: ['Điều hòa', 'Nóng lạnh', 'Tủ lạnh', 'Máy giặt chung', 'Thang máy'],
+        lastElectricIndex: 260,
+        lastWaterIndex: 10
+      },
+
+      {
+        hostelId: hostelTrieuKhuc._id,
+        roomNumber: 'P.402',
+        floor: 4,
+        area: 32,
+        price: 4500000,
+        status: 'Trống',
+        amenities: ['Full nội thất', 'Điều hòa', 'Tủ lạnh', 'Máy giặt riêng', 'Thang máy', 'Ban công rộng'],
+        lastElectricIndex: 150,
+        lastWaterIndex: 7
       }
+
     ]);
 
-    // 4. Tạo Hợp đồng cho P.201 và P.202
+
     const [contract1, contract2] = await Contract.insertMany([
       {
         roomId: rooms[0]._id,
@@ -137,7 +273,7 @@ const seedDatabase = async () => {
       }
     ]);
 
-    // 5. Tạo Hóa đơn mẫu (1 đã thu, 1 đang nợ để test Dashboard Aggregation)
+   
     await Invoice.insertMany([
       {
         roomId: rooms[0]._id,
@@ -146,10 +282,10 @@ const seedDatabase = async () => {
         month: 10,
         year: 2026,
         oldElectric: 1350,
-        newElectric: 1420, // Dùng 70 số điện * 3800 = 266.000đ
+        newElectric: 1420,
         electricPrice: 3800,
         oldWater: 41,
-        newWater: 45,      // Dùng 4 khối nước * 25000 = 100.000đ
+        newWater: 45,      
         waterPrice: 25000,
         roomRent: 3200000,
         serviceFee: 120000,
@@ -164,15 +300,15 @@ const seedDatabase = async () => {
         month: 10,
         year: 2026,
         oldElectric: 920,
-        newElectric: 980,  // Dùng 60 số điện * 3800 = 228.000đ
+        newElectric: 980,  
         electricPrice: 3800,
         oldWater: 28,
-        newWater: 31,      // Dùng 3 khối nước * 25000 = 75.000đ
+        newWater: 31,      
         waterPrice: 25000,
         roomRent: 2900000,
         serviceFee: 120000,
         totalAmount: 3323000,
-        isPaid: false      // Phòng đang nợ tiền
+        isPaid: false  
       }
     ]);
 
