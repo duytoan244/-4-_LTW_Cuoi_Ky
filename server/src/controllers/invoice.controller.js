@@ -6,83 +6,110 @@ import Room from '../models/Room.model.js';
 export const createBulkInvoices = async (req, res, next) => {
   try {
     const { month, year, records } = req.body;
-    const targetMonth = Number(month);
-    const targetYear = Number(year);
+    const m = Number(month);
+    const y = Number(year);
+ 
+    if (!Array.isArray(records) || records.length === 0 || !m || !y) {
+      return res.status(400).json({ message: 'Dữ liệu gửi lên không hợp lệ.' });
+    }
+ 
+    const created = [];
     const errors = [];
-    const docsToInsert = [];
-    const skippedRooms = [];
-
+ 
     for (const row of records) {
-      if (row.newElectric < row.oldElectric || row.newWater < row.oldWater) {
-        errors.push({ roomId: row.roomId, message: 'Chỉ số mới không được nhỏ hơn chỉ số cũ!' });
-        continue;
-      }
-
-      const existed = await Invoice.findOne({
-        roomId: row.roomId,
-        month: targetMonth,
-        year: targetYear
-      });
-      if (existed) {  
-        skippedRooms.push(row.roomNumber || row.roomId);
-        continue;
-      }
-
-      const activeContract = await Contract.findOne({ roomId: row.roomId, status: 'Hiệu lực' });
-      if (!activeContract) {
-        errors.push({ roomId: row.roomId, message: 'Phòng chưa có hợp đồng hiệu lực!' });
-        continue;
-      }
-
-      const electricCost = (row.newElectric - row.oldElectric) * row.electricPrice;
-      const waterCost = (row.newWater - row.oldWater) * row.waterPrice;
-      const totalAmount = row.monthlyRent + electricCost + waterCost + (row.serviceFee || 0);
-
-      docsToInsert.push({
-        roomId: row.roomId,
-        contractId: activeContract._id,
-        tenantId: activeContract.tenantId,
-        month: targetMonth,
-        year: targetYear,
-        oldElectric: Number(row.oldElectric),
-        newElectric: Number(row.newElectric),
-        electricPrice: Number(row.electricPrice),
-        oldWater: Number(row.oldWater),
-        newWater: Number(row.newWater),
-        waterPrice: Number(row.waterPrice),
-        roomRent: Number(row.monthlyRent),
-        serviceFee: Number(row.serviceFee || 0),
-        totalAmount
-      });
-    }
-
-    if (errors.length > 0) {
-      return res.status(400).json({ message: 'Dữ liệu chỉ số chưa hợp lệ.', errors });
-    }
-
-    if (docsToInsert.length === 0) {
-      return res.status(400).json({
-        message: `Tất cả các phòng đều đã được chốt sổ cho kỳ ${targetMonth}/${targetYear} rồi!`
-      });
-    }
-
-
-    const created = await Invoice.insertMany(docsToInsert);
+      try {
+        const oldElectric = Number(row.oldElectric);
+        const newElectric = Number(row.newElectric);
+        const oldWater = Number(row.oldWater);
+        const newWater = Number(row.newWater);
+ 
      
-    await Promise.all(
-      docsToInsert.map((doc) =>
-        Room.findByIdAndUpdate(doc.roomId, {
-          lastElectricIndex: doc.newElectric,
-          lastWaterIndex: doc.newWater
-        })
-      )
-    );
-
-    const msg = skippedRooms.length > 0
-      ? `Đã phát hành ${created.length} hóa đơn mới (bỏ qua ${skippedRooms.length} phòng đã chốt sổ trước đó).`
-      : `Phát hành thành công ${created.length} hóa đơn.`;
-
-    return res.status(201).json({ message: msg, data: created });
+        if ([oldElectric, newElectric, oldWater, newWater].some(Number.isNaN)) {
+          errors.push({ roomId: row.roomId, message: 'Chỉ số điện nước không hợp lệ!' });
+          continue;
+        }
+        if (newElectric < oldElectric || newWater < oldWater) {
+          errors.push({ roomId: row.roomId, message: 'Chỉ số mới không được nhỏ hơn chỉ số cũ!' });
+          continue;
+        }
+ 
+     
+        const contract = await Contract.findOne({ roomId: row.roomId, status: 'Hiệu lực' });
+        if (!contract) {
+          errors.push({ roomId: row.roomId, message: 'Phòng chưa có hợp đồng hiệu lực!' });
+          continue;
+        }
+ 
+     
+        const existed = await Invoice.exists({ roomId: row.roomId, month: m, year: y });
+        if (existed) {
+          errors.push({ roomId: row.roomId, message: `Phòng đã có hóa đơn tháng ${m}/${y}` });
+          continue;
+        }
+ 
+   
+        const electricPrice = contract.electricPrice;
+        const waterPrice = contract.waterPrice;
+        const serviceFee = contract.serviceFee || 0;
+        const roomRent = contract.monthlyRent;
+ 
+        const electricCost = (newElectric - oldElectric) * electricPrice;
+        const waterCost = (newWater - oldWater) * waterPrice;
+        const totalAmount = roomRent + electricCost + waterCost + serviceFee;
+ 
+        const invoice = await Invoice.create({
+          roomId: row.roomId,
+          contractId: contract._id,
+          tenantId: contract.tenantId,
+          month: m,
+          year: y,
+          oldElectric,
+          newElectric,
+          electricPrice,
+          oldWater,
+          newWater,
+          waterPrice,
+          roomRent,
+          serviceFee,
+          totalAmount
+        });
+ 
+        
+        await Room.findByIdAndUpdate(row.roomId, {
+          lastElectricIndex: newElectric,
+          lastWaterIndex: newWater
+        });
+ 
+        created.push(invoice);
+      } catch (rowError) {
+      
+        errors.push({
+          roomId: row.roomId,
+          message:
+            rowError.code === 11000
+              ? `Phòng đã có hóa đơn tháng ${m}/${y}`
+              : rowError.message
+        });
+      }
+    }
+ 
+   
+    if (created.length === 0) {
+      return res.status(400).json({
+        message: 'Không có hóa đơn nào được phát hành.',
+        created: [],
+        errors
+      });
+    }
+ 
+    return res.status(201).json({
+      message:
+        errors.length > 0
+          ? `Đã phát hành ${created.length} hóa đơn, ${errors.length} phòng bị lỗi.`
+          : 'Phát hành hóa đơn hàng loạt thành công.',
+      data: created,
+      errors
+    });
   } catch (error) {
     next(error);
   }

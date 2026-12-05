@@ -6,7 +6,7 @@ export const submitBulkInvoices = createAsyncThunk(
   async (payload, { rejectWithValue }) => {
     try {
         const token = localStorage.getItem('token');
-        const API = 'https://test-ltw-cuoiky.onrender.com/api';
+        const API = 'https://5-ltw-cuoi-ky.onrender.com/api';
         const response = await axios.post(`${API}/invoices/bulk`,payload,{
         headers: { Authorization: `Bearer ${token}` }
       });
