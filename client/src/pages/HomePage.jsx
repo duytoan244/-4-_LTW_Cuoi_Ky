@@ -19,7 +19,7 @@ const HomePage = () => {
 
   useEffect(() => {
     const fetchRooms = async () => {
-      const params = { status: 'Trống' };
+      const params = { status: 'Trống', limit:50 };
       if (debouncedPrice) params.maxPrice = debouncedPrice;
       if (debouncedArea) params.minArea = debouncedArea;
       const res = await axios.get(`${API}/rooms`, { params });
