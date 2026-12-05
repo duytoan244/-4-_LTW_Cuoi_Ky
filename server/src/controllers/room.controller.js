@@ -3,7 +3,7 @@ import Contract from '../models/Contract.model.js';
 
 export const getRooms = async (req, res, next) => {
   try {
-    const { status, minPrice, maxPrice, minArea, keyword, page = 1, limit = 8 } = req.query;
+    const { status, minPrice, maxPrice, minArea, keyword, page = 1, limit = 50 } = req.query;
     const filter = {};
 
     if (status) filter.status = status;
@@ -43,7 +43,7 @@ export const getRooms = async (req, res, next) => {
   }
 };
 
-// GET /api/rooms/:id - Chi tiết phòng
+
 export const getRoomById = async (req, res, next) => {
   try {
     const room = await Room.findById(req.params.id).populate('hostelId', 'name address');
@@ -54,7 +54,7 @@ export const getRoomById = async (req, res, next) => {
   }
 };
 
-// POST /api/rooms - Chủ trọ thêm phòng mới
+
 export const createRoom = async (req, res, next) => {
   try {
     const newRoom = await Room.create(req.body);
@@ -64,7 +64,7 @@ export const createRoom = async (req, res, next) => {
   }
 };
 
-// PUT /api/rooms/:id - Chủ trọ cập nhật thông tin phòng
+
 export const updateRoom = async (req, res, next) => {
   try {
     const updated = await Room.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
@@ -75,7 +75,7 @@ export const updateRoom = async (req, res, next) => {
   }
 };
 
-// DELETE /api/rooms/:id - Chủ trọ xóa phòng (chỉ xóa khi phòng không đang thuê)
+
 export const deleteRoom = async (req, res, next) => {
   try {
     const activeContract = await Contract.findOne({ roomId: req.params.id, status: 'Hiệu lực' });
