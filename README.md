@@ -23,8 +23,8 @@
 
 ### Bước 1: Clone mã nguồn về máy
 ```bash
-git clone https://github.com/duytoan244/-5-_LTW_Cuoi_Ky.git
-cd -5-_LTW_Cuoi_Ky
+git clone https://github.com/duytoan244/-4-_LTW_Cuoi_Ky.git
+cd -4-_LTW_Cuoi_Ky
 ```
 
 ### Bước 2: Cài đặt thư viện cho Backend và Frontend
